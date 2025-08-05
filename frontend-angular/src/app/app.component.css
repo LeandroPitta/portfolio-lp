@@ -1,0 +1,27 @@
+.main-content {
+  min-height: calc(100vh - 120px);
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  scroll-margin-top: 50px;
+}
+
+.footer {
+  padding: 20px 0;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
