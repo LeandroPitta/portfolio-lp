@@ -3,25 +3,25 @@
     <div class="profile-section">
       <h1 class="name">{{ name }}</h1>
       <h2 class="profession">{{ profession }}</h2>
-      
+
       <div class="social-links">
-        <a [href]="githubUrl" target="_blank" aria-label="GitHub">
-          <fa-icon [icon]="faGithub"></fa-icon>
-        </a>
         <a [href]="linkedinUrl" target="_blank" aria-label="LinkedIn">
           <fa-icon [icon]="faLinkedin"></fa-icon>
+        </a>
+        <a [href]="githubUrl" target="_blank" aria-label="GitHub">
+          <fa-icon [icon]="faGithub"></fa-icon>
         </a>
         <a [href]="'mailto:' + email" aria-label="Email">
           <fa-icon [icon]="faEnvelope"></fa-icon>
         </a>
       </div>
     </div>
-    
+
     <div class="content-section">
       <p class="description">
         {{ translations[currentLang].description }}
       </p>
-      
+
       <div class="stack-list">
         <span class="stack-title">{{ translations[currentLang].mainStacks }}</span>
         <div class="stack-items">
