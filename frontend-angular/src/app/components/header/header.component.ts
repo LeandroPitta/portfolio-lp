@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { faSun, faMoon, faGlobe, faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faSun, faMoon, faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { ThemeService } from '../../services/theme.service';
 import { LanguageService, Language } from '../../services/language.service';
 import { translations } from '../../i18n/translations';
+import {faEarthAmerica} from "@fortawesome/free-solid-svg-icons/faEarthAmerica";
 
 @Component({
   selector: 'app-header',
@@ -11,11 +12,11 @@ import { translations } from '../../i18n/translations';
 })
 export class HeaderComponent implements OnInit {
 
-  sunIcon = faSun;
-  moonIcon = faMoon;
-  globeIcon = faGlobe;
-  menuIcon = faBars;
-  closeIcon = faXmark;
+  protected readonly sunIcon = faSun;
+  protected readonly moonIcon = faMoon;
+  protected readonly menuIcon = faBars;
+  protected readonly closeIcon = faXmark;
+  protected readonly faEarthAmerica = faEarthAmerica;
 
   isDarkMode = false;
   currentLang: Language = 'en';

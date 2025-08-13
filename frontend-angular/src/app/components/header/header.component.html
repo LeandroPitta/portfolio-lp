@@ -3,7 +3,7 @@
     <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
       <fa-icon [icon]="menuOpen ? closeIcon : menuIcon"></fa-icon>
     </button>
-    
+
     <nav class="nav-menu" [class.open]="menuOpen">
       <ul class="nav-links">
         <li *ngFor="let link of navLinks">
@@ -13,13 +13,13 @@
         </li>
       </ul>
     </nav>
-    
+
     <div class="header-actions">
       <button class="icon-button" (click)="toggleLanguage()" aria-label="Change language">
-        <fa-icon [icon]="globeIcon"></fa-icon>
+        <fa-icon [icon]="faEarthAmerica"></fa-icon>
         <span class="lang-indicator">{{ currentLang.toUpperCase() }}</span>
       </button>
-      
+
       <button class="icon-button" (click)="toggleTheme()" aria-label="Toggle theme">
         <fa-icon [icon]="isDarkMode ? sunIcon : moonIcon"></fa-icon>
       </button>

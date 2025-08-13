@@ -54,14 +54,28 @@
 }
 
 .social-links a {
-  color: var(--text-color);
-  font-size: 24px;
+    font-size: 24px;
   transition: transform 0.2s, color 0.2s;
 }
 
 .social-links a:hover {
   transform: scale(1.2);
-  color: var(--accent-color);
+}
+
+.social-links a[aria-label="LinkedIn"] {
+  color: #0077B5;
+}
+
+.social-links a[aria-label="GitHub"] {
+  color: var(--text-color);
+}
+
+body.dark-theme .social-links a[aria-label="GitHub"] {
+  color: #ffffff;
+}
+
+.social-links a[aria-label="Email"] {
+  color: #4A4A4A;
 }
 
 .description {
@@ -84,19 +98,20 @@
 }
 
 .stack-item {
-  background-color: var(--hover-color);
-  color: var(--text-color);
+  background: linear-gradient(135deg, #1a237e 0%, #0d1421 100%);
+  color: #ffffff;
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: transform 0.2s, background-color 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(26, 35, 126, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .stack-item:hover {
   transform: translateY(-3px);
-  background-color: var(--accent-color);
-  color: white;
+  box-shadow: 0 4px 16px rgba(26, 35, 126, 0.5);
 }
 
 @keyframes fadeInLeft {
