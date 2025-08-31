@@ -1,0 +1,1 @@
+export { ToggleComponent, ToggleOption } from './toggle.component';

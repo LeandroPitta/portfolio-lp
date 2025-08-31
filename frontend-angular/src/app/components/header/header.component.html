@@ -15,14 +15,24 @@
     </nav>
 
     <div class="header-actions">
-      <button class="icon-button" (click)="toggleLanguage()" aria-label="Change language">
-        <fa-icon [icon]="faEarthAmerica"></fa-icon>
-        <span class="lang-indicator">{{ currentLang.toUpperCase() }}</span>
-      </button>
+      <app-toggle
+        [leftOption]="languageToggleOptions.left"
+        [rightOption]="languageToggleOptions.right"
+        [checked]="currentLang === 'pt-br'"
+        [ballIcon]="faEarthAmerica"
+        [type]="'language'"
+        [ariaLabel]="'Toggle language'"
+        (toggleChange)="onLanguageToggle($event)">
+      </app-toggle>
 
-      <button class="icon-button" (click)="toggleTheme()" aria-label="Toggle theme">
-        <fa-icon [icon]="isDarkMode ? sunIcon : moonIcon"></fa-icon>
-      </button>
+      <app-toggle
+        [leftOption]="themeToggleOptions.left"
+        [rightOption]="themeToggleOptions.right"
+        [checked]="isDarkMode"
+        [type]="'theme'"
+        [ariaLabel]="'Toggle theme'"
+        (toggleChange)="onThemeToggle($event)">
+      </app-toggle>
     </div>
   </div>
 </header>

@@ -4,6 +4,7 @@ import { ThemeService } from '../../services/theme.service';
 import { LanguageService, Language } from '../../services/language.service';
 import { translations } from '../../i18n/translations';
 import {faEarthAmerica} from "@fortawesome/free-solid-svg-icons/faEarthAmerica";
+import { ToggleOption } from '../../shared';
 
 @Component({
   selector: 'app-header',
@@ -22,6 +23,16 @@ export class HeaderComponent implements OnInit {
   currentLang: Language = 'en';
   translations = translations;
   menuOpen = false;
+
+  themeToggleOptions = {
+    left: { icon: this.sunIcon, value: false } as ToggleOption,
+    right: { icon: this.moonIcon, value: true } as ToggleOption
+  };
+
+  languageToggleOptions = {
+    left: { text: 'EN', value: 'en' } as ToggleOption,
+    right: { text: 'BR', value: 'pt-br' } as ToggleOption
+  };
 
   navLinks = [
     { section: 'home', label: 'home' },
@@ -52,6 +63,19 @@ export class HeaderComponent implements OnInit {
 
   toggleLanguage(): void {
     this.languageService.toggleLanguage();
+  }
+
+  onThemeToggle(checked: boolean): void {
+    if (checked !== this.isDarkMode) {
+      this.toggleTheme();
+    }
+  }
+
+  onLanguageToggle(checked: boolean): void {
+    const targetLang: Language = checked ? 'pt-br' : 'en';
+    if (targetLang !== this.currentLang) {
+      this.toggleLanguage();
+    }
   }
 
   toggleMenu(): void {

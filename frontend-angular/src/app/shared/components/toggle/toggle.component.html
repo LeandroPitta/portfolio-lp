@@ -1,0 +1,13 @@
+<div class="toggle-container">
+  <label class="toggle-switch" [class.language-toggle]="type === 'language'" [class.theme-toggle]="type === 'theme'" [attr.aria-label]="ariaLabel">
+    <input type="checkbox" [checked]="checked" (change)="onToggle()">
+    <span class="toggle-slider">
+      <span *ngIf="type === 'language'" class="background-text left">{{ leftOption.text }}</span>
+      <span *ngIf="type === 'language'" class="background-text right">{{ rightOption.text }}</span>
+
+      <span class="toggle-ball">
+        <fa-icon *ngIf="currentBallIcon" [icon]="currentBallIcon"></fa-icon>
+      </span>
+    </span>
+  </label>
+</div>
