@@ -33,8 +33,9 @@
   font-size: 3.5rem;
   font-weight: 600;
   margin-bottom: 10px;
-  letter-spacing: -0.5px;
-  background: var(--text-color);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--text-color) 0%, var(--accent-color) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -42,9 +43,11 @@
 
 .profession {
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--secondary-color);
   margin-bottom: 30px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
 
 .social-links {
@@ -82,13 +85,17 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
   font-size: 1.2rem;
   line-height: 1.6;
   margin-bottom: 40px;
+  color: var(--secondary-color);
+  letter-spacing: -0.01em;
 }
 
 .stack-title {
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 15px;
   display: block;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
 }
 
 .stack-items {
@@ -98,20 +105,23 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
 }
 
 .stack-item {
-  background: linear-gradient(135deg, #1a237e 0%, #0d1421 100%);
+  background: linear-gradient(135deg, var(--accent-color) 0%, #1a237e 100%);
   color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: 10px 18px;
+  border-radius: 24px;
   font-size: 0.9rem;
-  font-weight: 500;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(26, 35, 126, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
 }
 
 .stack-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 16px rgba(26, 35, 126, 0.5);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.4);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 @keyframes fadeInLeft {

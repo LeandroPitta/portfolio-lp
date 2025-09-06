@@ -1,0 +1,28 @@
+<section #experienceSection class="experience-section">
+  <div class="experience-container">
+    <div #experienceImage class="experience-image-wrapper">
+      <div class="experience-image">
+        <a href="https://www.caixa.gov.br/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/laptop-caixa.png"
+               alt="{{ translations[currentLang].experienceTitle }}"
+               class="laptop-image">
+        </a>
+      </div>
+    </div>
+
+    <div #experienceText class="experience-content">
+      <div class="experience-text">
+        <h2 class="experience-title">
+          {{ translations[currentLang].experienceTitle }}
+        </h2>
+        
+        <p class="experience-description" [innerHTML]="getDescriptionWithLink(translations[currentLang].experienceDescription1)">
+        </p>
+
+        <p class="experience-description">
+          {{ translations[currentLang].experienceDescription2 }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

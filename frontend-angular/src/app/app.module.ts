@@ -9,13 +9,15 @@ import { HeaderComponent } from './components/header/header.component';
 import { ThemeService } from './services/theme.service';
 import { LanguageService } from './services/language.service';
 import { ToggleComponent } from './shared/components/toggle/toggle.component';
+import { ExperienceComponent } from './components/experience/experience.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
     HeaderComponent,
-    ToggleComponent
+    ToggleComponent,
+    ExperienceComponent
   ],
   imports: [
     BrowserModule,
