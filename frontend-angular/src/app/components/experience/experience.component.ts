@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import { LanguageService, Language } from '../../services/language.service';
 import { translations } from '../../i18n/translations';
+import { ScrollAnimationService } from '../../services/scroll-animation.service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -16,9 +17,11 @@ export class ExperienceComponent implements OnInit, OnDestroy {
   currentLang: Language = 'en';
   translations = translations;
   private langSubscription!: Subscription;
-  private observer!: IntersectionObserver;
 
-  constructor(private languageService: LanguageService) {}
+  constructor(
+    private languageService: LanguageService,
+    private scrollAnimationService: ScrollAnimationService
+  ) {}
 
   ngOnInit(): void {
     this.langSubscription = this.languageService.getLanguage().subscribe(lang => {
@@ -32,9 +35,7 @@ export class ExperienceComponent implements OnInit, OnDestroy {
     if (this.langSubscription) {
       this.langSubscription.unsubscribe();
     }
-    if (this.observer) {
-      this.observer.disconnect();
-    }
+    this.scrollAnimationService.unobserveAll();
   }
 
   getDescriptionWithLink(text: string): string {
@@ -45,28 +46,12 @@ export class ExperienceComponent implements OnInit, OnDestroy {
   }
 
   private setupScrollAnimation(): void {
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in');
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      }
-    );
-
-    // Observe elements when they're available
     setTimeout(() => {
-      if (this.experienceImage?.nativeElement) {
-        this.observer.observe(this.experienceImage.nativeElement);
-      }
-      if (this.experienceText?.nativeElement) {
-        this.observer.observe(this.experienceText.nativeElement);
-      }
+      const elements = [this.experienceImage, this.experienceText].filter(el => el);
+      this.scrollAnimationService.setupStaggeredAnimation(elements, 200, {
+        threshold: 0.2,
+        rootMargin: '0px 0px -100px 0px'
+      });
     }, 100);
   }
 }

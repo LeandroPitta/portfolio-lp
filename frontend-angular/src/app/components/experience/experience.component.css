@@ -32,6 +32,11 @@
   transform: translateX(0);
 }
 
+.experience-image-wrapper.animate-out {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
 .experience-image {
   position: relative;
   transition: transform 0.6s ease;
@@ -79,6 +84,11 @@ body.dark-theme .laptop-image {
 .experience-content.animate-in {
   opacity: 1;
   transform: translateX(0);
+}
+
+.experience-content.animate-out {
+  opacity: 0;
+  transform: translateX(60px);
 }
 
 .experience-text {
@@ -179,6 +189,10 @@ body.dark-theme .experience-section::before {
     transform: translateY(0) rotate(-3deg);
   }
 
+  .experience-image-wrapper.animate-out {
+    transform: translateY(-30px) rotate(0deg);
+  }
+
   .experience-image {
     transform: perspective(800px) rotateY(0deg) rotateX(0deg);
   }
@@ -193,6 +207,10 @@ body.dark-theme .experience-section::before {
 
   .experience-content.animate-in {
     transform: translateY(0);
+  }
+
+  .experience-content.animate-out {
+    transform: translateY(30px);
   }
 
   .experience-title {
