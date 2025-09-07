@@ -32,7 +32,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     'TypeScript',
     'JavaScript',
     'HTML',
-    'CSS'
+    'CSS',
+    'SQL',
   ];
 
   currentLang: Language = 'en';
