@@ -1,0 +1,43 @@
+<section #budgetSection class="budget-section">
+  <div class="budget-container">
+    <div #budgetImage class="budget-image-wrapper">
+      <div class="budget-image">
+        <a href="https://budget.leandropitta.com.br/" target="_blank" rel="noopener noreferrer">
+          <img 
+            src="assets/budget.gif" 
+            alt="Budget Application Demo"
+            class="budget-gif">
+        </a>
+      </div>
+    </div>
+
+    <div #budgetText class="budget-content">
+      <div class="budget-text">
+        <h2 class="budget-title">
+          {{ translations[currentLang].budgetTitle }}
+        </h2>
+        
+        <p class="budget-description">
+          {{ translations[currentLang].budgetDescription1 }}
+        </p>
+
+        <p class="budget-description">
+          {{ translations[currentLang].budgetDescription2 }}
+        </p>
+
+        <p class="budget-description">
+          {{ translations[currentLang].budgetDescription3 }}
+        </p>
+
+        <div class="budget-links">
+          <a href="https://budget.leandropitta.com.br/" target="_blank" rel="noopener noreferrer" class="budget-link">
+            {{ translations[currentLang].budgetClickToAccess }}
+          </a>
+          <a href="https://github.com/LeandroPitta/budget-manager" target="_blank" rel="noopener noreferrer" class="budget-link">
+            {{ translations[currentLang].budgetAccessGithub }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
