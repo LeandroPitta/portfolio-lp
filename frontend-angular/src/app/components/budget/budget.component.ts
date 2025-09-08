@@ -3,6 +3,8 @@ import { LanguageService, Language } from '../../services/language.service';
 import { translations } from '../../i18n/translations';
 import { ScrollAnimationService } from '../../services/scroll-animation.service';
 import { Subscription } from 'rxjs';
+import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
 @Component({
   selector: 'app-budget',
@@ -17,6 +19,9 @@ export class BudgetComponent implements OnInit, OnDestroy {
   currentLang: Language = 'en';
   translations = translations;
   private langSubscription!: Subscription;
+
+  faExternalLink = faExternalLink;
+  faGithub = faGithub;
 
   constructor(
     private languageService: LanguageService,

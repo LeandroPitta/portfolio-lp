@@ -30,10 +30,12 @@
         </p>
 
         <div class="budget-links">
-          <a href="https://budget.leandropitta.com.br/" target="_blank" rel="noopener noreferrer" class="budget-link">
+          <a href="https://budget.leandropitta.com.br/" target="_blank" rel="noopener noreferrer" class="budget-link budget-link-primary">
+            <fa-icon [icon]="faExternalLink" class="link-icon"></fa-icon>
             {{ translations[currentLang].budgetClickToAccess }}
           </a>
-          <a href="https://github.com/LeandroPitta/budget-manager" target="_blank" rel="noopener noreferrer" class="budget-link">
+          <a href="https://github.com/LeandroPitta/budget-manager" target="_blank" rel="noopener noreferrer" class="budget-link budget-link-secondary">
+            <fa-icon [icon]="faGithub" class="link-icon"></fa-icon>
             {{ translations[currentLang].budgetAccessGithub }}
           </a>
         </div>

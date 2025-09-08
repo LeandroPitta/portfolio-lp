@@ -122,39 +122,87 @@ body.dark-theme .budget-gif {
   flex-wrap: wrap;
 }
 
+/* Base styles for all budget links */
 .budget-link {
   display: inline-flex;
   align-items: center;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, var(--accent-color), #667eea);
-  color: white;
+  gap: 8px;
+  padding: 10px 20px;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: 500;
   font-size: 1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   opacity: 0;
   transform: translateY(20px);
   animation: fadeInUp 1s ease-out 1.2s forwards;
+  border: 1.5px solid transparent;
 }
 
-.budget-link:hover {
+/* Primary button - filled */
+.budget-link-primary {
+  background: linear-gradient(135deg, var(--accent-color), #667eea);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.25);
+}
+
+.budget-link-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.35);
   background: linear-gradient(135deg, #667eea, var(--accent-color));
 }
 
-.budget-link:active {
-  transform: translateY(0);
+.budget-link-primary:active {
+  transform: translateY(-1px);
 }
 
-body.dark-theme .budget-link {
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+/* Secondary button - outline */
+.budget-link-secondary {
+  background: transparent;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  backdrop-filter: blur(10px);
 }
 
-body.dark-theme .budget-link:hover {
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+.budget-link-secondary:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.25);
+}
+
+.budget-link-secondary:active {
+  transform: translateY(-1px);
+}
+
+/* Icon styles */
+.link-icon {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.budget-link:hover .link-icon {
+  transform: scale(1.1);
+}
+
+/* Dark theme adjustments */
+body.dark-theme .budget-link-primary {
+  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.2);
+}
+
+body.dark-theme .budget-link-primary:hover {
+  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.3);
+}
+
+body.dark-theme .budget-link-secondary {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+body.dark-theme .budget-link-secondary:hover {
+  background: var(--accent-color);
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.2);
 }
 
 /* Animations */
@@ -169,7 +217,6 @@ body.dark-theme .budget-link:hover {
   }
 }
 
-/* Apple-style gradient background */
 .budget-section::before {
   content: '';
   position: absolute;
