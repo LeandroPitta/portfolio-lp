@@ -1,0 +1,45 @@
+<section #contabilizarSection class="contabilizar-section">
+  <div class="contabilizar-container">
+    <div #contabilizarImage class="contabilizar-image-wrapper">
+      <div class="contabilizar-image">
+        <a href="https://contabilizar.leandropitta.com.br/" target="_blank" rel="noopener noreferrer">
+          <img 
+            src="assets/contabilizar.png" 
+            alt="Contabilizar Demo"
+            class="contabilizar-img">
+        </a>
+      </div>
+    </div>
+
+    <div #contabilizarText class="contabilizar-content">
+      <div class="contabilizar-text">
+        <h2 class="contabilizar-title">
+          {{ translations[currentLang].contabilizarTitle }}
+        </h2>
+        
+        <p class="contabilizar-description">
+          {{ translations[currentLang].contabilizarDescription1 }}
+        </p>
+
+        <p class="contabilizar-description">
+          {{ translations[currentLang].contabilizarDescription2 }}
+        </p>
+
+        <p class="contabilizar-description">
+          {{ translations[currentLang].contabilizarDescription3 }}
+        </p>
+
+        <div class="contabilizar-links">
+          <a href="https://contabilizar.leandropitta.com.br/" target="_blank" rel="noopener noreferrer" class="contabilizar-link contabilizar-link-primary">
+            <fa-icon [icon]="faExternalLink" class="link-icon"></fa-icon>
+            {{ translations[currentLang].contabilizarClickToAccess }}
+          </a>
+          <a href="https://github.com/LeandroPitta/contabilizar" target="_blank" rel="noopener noreferrer" class="contabilizar-link contabilizar-link-secondary">
+            <fa-icon [icon]="faGithub" class="link-icon"></fa-icon>
+            {{ translations[currentLang].contabilizarAccessGithub }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

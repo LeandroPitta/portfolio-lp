@@ -25,6 +25,22 @@ export interface Translation {
   budgetClickToAccess: string;
   budgetAccessGithub: string;
 
+  // Contratos
+  contratosTitle: string;
+  contratosDescription1: string;
+  contratosDescription2: string;
+  contratosDescription3: string;
+  contratosClickToAccess: string;
+  contratosAccessGithub: string;
+
+  // Contabilizar
+  contabilizarTitle: string;
+  contabilizarDescription1: string;
+  contabilizarDescription2: string;
+  contabilizarDescription3: string;
+  contabilizarClickToAccess: string;
+  contabilizarAccessGithub: string;
+
   // Footer
   copyright: string;
 
@@ -60,6 +76,22 @@ export const translations: { [key: string]: Translation } = {
     budgetClickToAccess: 'Click here to access the site',
     budgetAccessGithub: 'Access the project on GitHub',
 
+    // Contratos
+    contratosTitle: 'Contract Manager Project',
+    contratosDescription1: 'The Contract Manager is a comprehensive application designed to help users manage their contracts effectively. Built using Java with Spring Boot for the backend, Angular with TypeScript for the frontend, and PostgreSQL as the database.',
+    contratosDescription2: 'The backend leverages Spring Data JPA for database interactions and Spring Web for building RESTful APIs, handling business logic and data processing. The application follows a multi-tier architecture ensuring separation of concerns and scalability.',
+    contratosDescription3: 'The application uses PostgreSQL to store contract data including user information, transactions, contracts, and categories, with a schema designed for data integrity and efficient querying.',
+    contratosClickToAccess: 'Click here to access the site',
+    contratosAccessGithub: 'Access the project on GitHub',
+
+    // Contabilizar
+    contabilizarTitle: 'Contabilizar Project',
+    contabilizarDescription1: 'Contabilizar is a comprehensive financial management application built with Angular for the frontend. The application follows a component-based architecture, ensuring separation of concerns and scalability.',
+    contabilizarDescription2: 'The frontend leverages Angular Material for UI components and PrimeNG for advanced data table functionalities. The backend API is developed using Spring Boot with PostgreSQL database for robust data management.',
+    contabilizarDescription3: 'The application handles user interactions, displays financial data, and communicates with the backend API through RESTful services, providing a complete solution for financial management.',
+    contabilizarClickToAccess: 'Click here to access the site',
+    contabilizarAccessGithub: 'Access the project on GitHub',
+
     // Footer
     copyright: 'All rights reserved.'
   },
@@ -89,6 +121,22 @@ export const translations: { [key: string]: Translation } = {
     budgetDescription3: 'A aplicação usa PostgreSQL para armazenar dados financeiros incluindo informações de usuário, transações, orçamentos e categorias, com um esquema projetado para integridade de dados e consultas eficientes.',
     budgetClickToAccess: 'Clique aqui para acessar o site',
     budgetAccessGithub: 'Acessar o projeto no GitHub',
+
+    // Contratos
+    contratosTitle: 'Projeto Gerenciador de Contratos',
+    contratosDescription1: 'O Gerenciador de Contratos é uma aplicação abrangente projetada para ajudar usuários a gerenciar seus contratos de forma eficaz. Construído usando Java com Spring Boot no backend, Angular com TypeScript no frontend e PostgreSQL como banco de dados.',
+    contratosDescription2: 'O backend utiliza Spring Data JPA para interações com banco de dados e Spring Web para construir APIs RESTful, gerenciando lógica de negócio e processamento de dados. A aplicação segue uma arquitetura multi-camadas garantindo separação de responsabilidades e escalabilidade.',
+    contratosDescription3: 'A aplicação usa PostgreSQL para armazenar dados de contratos incluindo informações de usuário, transações, contratos e categorias, com um esquema projetado para integridade de dados e consultas eficientes.',
+    contratosClickToAccess: 'Clique aqui para acessar o site',
+    contratosAccessGithub: 'Acessar o projeto no GitHub',
+
+    // Contabilizar
+    contabilizarTitle: 'Projeto Contabilizar',
+    contabilizarDescription1: 'O Contabilizar é uma aplicação abrangente de gestão financeira construída com Angular no frontend. A aplicação segue uma arquitetura baseada em componentes, garantindo separação de responsabilidades e escalabilidade.',
+    contabilizarDescription2: 'O frontend utiliza Angular Material para componentes de UI e PrimeNG para funcionalidades avançadas de tabelas de dados. A API backend é desenvolvida usando Spring Boot com banco de dados PostgreSQL para gestão robusta de dados.',
+    contabilizarDescription3: 'A aplicação gerencia interações do usuário, exibe dados financeiros e se comunica com a API backend através de serviços RESTful, fornecendo uma solução completa para gestão financeira.',
+    contabilizarClickToAccess: 'Clique aqui para acessar o site',
+    contabilizarAccessGithub: 'Acessar o projeto no GitHub',
 
     // Footer
     copyright: 'Todos os direitos reservados.'

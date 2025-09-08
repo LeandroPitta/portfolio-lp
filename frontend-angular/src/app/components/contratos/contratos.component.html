@@ -1,0 +1,45 @@
+<section #contratosSection class="contratos-section">
+  <div class="contratos-container">
+    <div #contratosImage class="contratos-image-wrapper">
+      <div class="contratos-image">
+        <a href="https://contratos.leandropitta.com.br/" target="_blank" rel="noopener noreferrer">
+          <img 
+            src="assets/gerenciador-contratos.png" 
+            alt="Gerenciador de Contratos Demo"
+            class="contratos-img">
+        </a>
+      </div>
+    </div>
+
+    <div #contratosText class="contratos-content">
+      <div class="contratos-text">
+        <h2 class="contratos-title">
+          {{ translations[currentLang].contratosTitle }}
+        </h2>
+        
+        <p class="contratos-description">
+          {{ translations[currentLang].contratosDescription1 }}
+        </p>
+
+        <p class="contratos-description">
+          {{ translations[currentLang].contratosDescription2 }}
+        </p>
+
+        <p class="contratos-description">
+          {{ translations[currentLang].contratosDescription3 }}
+        </p>
+
+        <div class="contratos-links">
+          <a href="https://contratos.leandropitta.com.br/" target="_blank" rel="noopener noreferrer" class="contratos-link contratos-link-primary">
+            <fa-icon [icon]="faExternalLink" class="link-icon"></fa-icon>
+            {{ translations[currentLang].contratosClickToAccess }}
+          </a>
+          <a href="https://github.com/LeandroPitta/gerenciador-contratos-java" target="_blank" rel="noopener noreferrer" class="contratos-link contratos-link-secondary">
+            <fa-icon [icon]="faGithub" class="link-icon"></fa-icon>
+            {{ translations[currentLang].contratosAccessGithub }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

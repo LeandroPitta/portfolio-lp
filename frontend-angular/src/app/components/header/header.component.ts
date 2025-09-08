@@ -38,8 +38,8 @@ export class HeaderComponent implements OnInit {
     { section: 'home', label: 'home' },
     { section: 'experience', label: 'experience' },
     { section: 'budget', label: 'budgetProject' },
+    { section: 'contratos', label: 'contratosProject' },
     { section: 'contabilizar', label: 'contabilizarProject' },
-    { section: 'contratos', label: 'contratosProject' }
   ];
 
   constructor(
