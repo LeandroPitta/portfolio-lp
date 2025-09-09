@@ -1,3 +1,5 @@
+@import '../../shared/styles/animations.css';
+
 .experience-section {
   min-height: calc(100vh - 50px);
   display: flex;
@@ -21,19 +23,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.experience-image-wrapper.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.experience-image-wrapper.animate-out {
-  opacity: 0;
-  transform: translateX(-60px);
 }
 
 .experience-image {
@@ -75,19 +64,6 @@ body.dark-theme .laptop-image {
 
 .experience-content {
   flex: 1.5;
-  opacity: 0;
-  transform: translateX(60px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
-}
-
-.experience-content.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.experience-content.animate-out {
-  opacity: 0;
-  transform: translateX(60px);
 }
 
 .experience-title {
@@ -122,19 +98,6 @@ body.dark-theme .laptop-image {
   animation: fadeInUp 1s ease-out 1s forwards;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Apple-style gradient background */
 .experience-section::before {
   content: '';
   position: absolute;
@@ -150,7 +113,6 @@ body.dark-theme .experience-section::before {
   background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.08) 0%, transparent 70%);
 }
 
-/* Responsive Design */
 @media (max-width: 1024px) {
   .experience-container {
     padding-right: 50px;
@@ -202,14 +164,6 @@ body.dark-theme .experience-section::before {
     transform: translateY(30px);
   }
 
-  .experience-content.animate-in {
-    transform: translateY(0);
-  }
-
-  .experience-content.animate-out {
-    transform: translateY(30px);
-  }
-
   .experience-title {
     font-size: 2.2rem;
     margin-bottom: 25px;
@@ -243,19 +197,16 @@ body.dark-theme .experience-section::before {
   }
 }
 
-/* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
 }
 
-/* Enhanced focus states for accessibility */
 .experience-image:focus-within {
   outline: 2px solid var(--accent-color);
   outline-offset: 4px;
   border-radius: 16px;
 }
 
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .experience-image-wrapper,
   .experience-content,
@@ -263,11 +214,5 @@ html {
   .experience-description {
     transition: none;
     animation: none;
-  }
-
-  .experience-image-wrapper.animate-in,
-  .experience-content.animate-in {
-    opacity: 1;
-    transform: none;
   }
 }

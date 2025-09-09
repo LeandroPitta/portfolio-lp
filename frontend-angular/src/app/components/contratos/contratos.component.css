@@ -1,4 +1,5 @@
 @import '../../shared/styles/project-buttons.css';
+@import '../../shared/styles/animations.css';
 
 .contratos-section {
   min-height: calc(100vh - 50px);
@@ -23,19 +24,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.contratos-image-wrapper.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.contratos-image-wrapper.animate-out {
-  opacity: 0;
-  transform: translateX(-60px);
 }
 
 .contratos-image {
@@ -65,19 +53,6 @@ body.dark-theme .contratos-img {
 
 .contratos-content {
   flex: 1.8;
-  opacity: 0;
-  transform: translateX(60px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
-}
-
-.contratos-content.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.contratos-content.animate-out {
-  opacity: 0;
-  transform: translateX(60px);
 }
 
 .contratos-title {
@@ -116,14 +91,6 @@ body.dark-theme .contratos-img {
   animation: fadeInUp 1s ease-out 1.2s forwards;
 }
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive Design */
 @media (max-width: 1200px) {
   .contratos-container {
     padding: 0 60px;
@@ -148,17 +115,9 @@ body.dark-theme .contratos-img {
     transform: translateY(-30px);
   }
 
-  .contratos-image-wrapper.animate-in {
-    transform: translateY(0);
-  }
-
   .contratos-content {
     order: 2;
     transform: translateY(30px);
-  }
-
-  .contratos-content.animate-in {
-    transform: translateY(0);
   }
 
   .contratos-title {

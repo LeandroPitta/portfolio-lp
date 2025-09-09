@@ -1,0 +1,199 @@
+/* ========================================
+   SHARED ANIMATIONS
+   Centralized animation classes for fade and animate effects
+   ======================================== */
+
+/* Base animation classes */
+.fade-in {
+  opacity: 0;
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-in.animate-in {
+  opacity: 1;
+}
+
+.fade-in.animate-out {
+  opacity: 0;
+}
+
+/* Slide animations from left */
+.animate-slide-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-left.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-left.animate-out {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+/* Slide animations from right */
+.animate-slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+
+.animate-slide-right.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-right.animate-out {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+/* Slide animations from top */
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-up.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-up.animate-out {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+/* Slide animations from bottom */
+.animate-slide-down {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+
+.animate-slide-down.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-down.animate-out {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Home component specific animations */
+.animate-slide-left-home {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-left-home.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-left-home.animate-out {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.animate-slide-right-home {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+
+.animate-slide-right-home.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-right-home.animate-out {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* Keyframe animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .animate-slide-left.animate-in,
+  .animate-slide-left.animate-out {
+    transform: translateY(0);
+  }
+  
+  .animate-slide-right.animate-in,
+  .animate-slide-right.animate-out {
+    transform: translateY(0);
+  }
+  
+  .animate-slide-left {
+    transform: translateY(-30px);
+  }
+  
+  .animate-slide-right {
+    transform: translateY(30px);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-slide-up,
+  .animate-slide-down,
+  .animate-slide-left-home,
+  .animate-slide-right-home {
+    transition: none;
+    animation: none;
+  }
+  
+  .fade-in.animate-in,
+  .animate-slide-left.animate-in,
+  .animate-slide-right.animate-in,
+  .animate-slide-up.animate-in,
+  .animate-slide-down.animate-in,
+  .animate-slide-left-home.animate-in,
+  .animate-slide-right-home.animate-in {
+    opacity: 1;
+    transform: none;
+  }
+}

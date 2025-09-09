@@ -1,3 +1,5 @@
+@import '../../shared/styles/animations.css';
+
 .home-section {
   min-height: calc(100vh - 50px);
   display: flex;
@@ -18,9 +20,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0;
-  transform: translateX(-30px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .content-section {
@@ -28,9 +27,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0;
-  transform: translateX(30px);
-  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
 }
 
 .name {
@@ -128,48 +124,6 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
   border-color: rgba(255, 255, 255, 0.25);
 }
 
-.profile-section.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.profile-section.animate-out {
-  opacity: 0;
-  transform: translateX(-30px);
-}
-
-.content-section.animate-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.content-section.animate-out {
-  opacity: 0;
-  transform: translateX(30px);
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 @media (max-width: 768px) {
   .home-container {
     flex-direction: column;
@@ -185,23 +139,7 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
     transform: translateY(-30px);
   }
 
-  .profile-section.animate-in {
-    transform: translateY(0);
-  }
-
-  .profile-section.animate-out {
-    transform: translateY(-30px);
-  }
-
   .content-section {
-    transform: translateY(30px);
-  }
-
-  .content-section.animate-in {
-    transform: translateY(0);
-  }
-
-  .content-section.animate-out {
     transform: translateY(30px);
   }
 
