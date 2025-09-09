@@ -1,3 +1,5 @@
+@import '../../shared/styles/project-buttons.css';
+
 .contratos-section {
   min-height: calc(100vh - 50px);
   display: flex;
@@ -112,92 +114,6 @@ body.dark-theme .contratos-img {
 
 .contratos-description:nth-child(4) {
   animation: fadeInUp 1s ease-out 1.2s forwards;
-}
-
-.contratos-links {
-  display: flex;
-  gap: 20px;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-.contratos-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  text-decoration: none;
-  border-radius: 12px;
-  font-weight: 500;
-  font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 1s ease-out 1.2s forwards;
-  border: 1.5px solid transparent;
-}
-
-.contratos-link-primary {
-  background: linear-gradient(135deg, var(--accent-color), #667eea);
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.25);
-}
-
-.contratos-link-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.35);
-  background: linear-gradient(135deg, #667eea, var(--accent-color));
-}
-
-.contratos-link-primary:active {
-  transform: translateY(-1px);
-}
-
-.contratos-link-secondary {
-  background: transparent;
-  color: var(--accent-color);
-  border-color: var(--accent-color);
-  backdrop-filter: blur(10px);
-}
-
-.contratos-link-secondary:hover {
-  background: var(--accent-color);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.25);
-}
-
-.contratos-link-secondary:active {
-  transform: translateY(-1px);
-}
-
-/* Icon styles */
-.link-icon {
-  font-size: 0.9rem;
-  transition: transform 0.2s ease;
-}
-
-.contratos-link:hover .link-icon {
-  transform: scale(1.1);
-}
-
-/* Dark theme adjustments */
-body.dark-theme .contratos-link-primary {
-  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.2);
-}
-
-body.dark-theme .contratos-link-primary:hover {
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.3);
-}
-
-body.dark-theme .contratos-link-secondary {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
-}
-
-body.dark-theme .contratos-link-secondary:hover {
-  background: var(--accent-color);
-  color: white;
 }
 
 @keyframes fadeInUp {

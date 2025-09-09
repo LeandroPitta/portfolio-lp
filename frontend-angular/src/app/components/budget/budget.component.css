@@ -1,3 +1,5 @@
+@import '../../shared/styles/project-buttons.css';
+
 .budget-section {
   min-height: calc(100vh - 50px);
   display: flex;
@@ -115,96 +117,6 @@ body.dark-theme .budget-gif {
   animation: fadeInUp 1s ease-out 1.2s forwards;
 }
 
-.budget-links {
-  display: flex;
-  gap: 20px;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-/* Base styles for all budget links */
-.budget-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  text-decoration: none;
-  border-radius: 12px;
-  font-weight: 500;
-  font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 1s ease-out 1.2s forwards;
-  border: 1.5px solid transparent;
-}
-
-/* Primary button - filled */
-.budget-link-primary {
-  background: linear-gradient(135deg, var(--accent-color), #667eea);
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.25);
-}
-
-.budget-link-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.35);
-  background: linear-gradient(135deg, #667eea, var(--accent-color));
-}
-
-.budget-link-primary:active {
-  transform: translateY(-1px);
-}
-
-/* Secondary button - outline */
-.budget-link-secondary {
-  background: transparent;
-  color: var(--accent-color);
-  border-color: var(--accent-color);
-  backdrop-filter: blur(10px);
-}
-
-.budget-link-secondary:hover {
-  background: var(--accent-color);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.25);
-}
-
-.budget-link-secondary:active {
-  transform: translateY(-1px);
-}
-
-/* Icon styles */
-.link-icon {
-  font-size: 0.9rem;
-  transition: transform 0.2s ease;
-}
-
-.budget-link:hover .link-icon {
-  transform: scale(1.1);
-}
-
-/* Dark theme adjustments */
-body.dark-theme .budget-link-primary {
-  box-shadow: 0 4px 15px rgba(0, 113, 227, 0.2);
-}
-
-body.dark-theme .budget-link-primary:hover {
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.3);
-}
-
-body.dark-theme .budget-link-secondary {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
-}
-
-body.dark-theme .budget-link-secondary:hover {
-  background: var(--accent-color);
-  color: white;
-  box-shadow: 0 8px 25px rgba(0, 113, 227, 0.2);
-}
-
 /* Animations */
 @keyframes fadeInUp {
   from {
@@ -242,11 +154,6 @@ body.dark-theme .budget-section::before {
   .budget-title {
     font-size: 2.5rem;
   }
-
-  .budget-webview {
-    max-width: 400px;
-    height: 300px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -259,27 +166,6 @@ body.dark-theme .budget-section::before {
     padding: 0;
     gap: 50px;
     text-align: center;
-  }
-
-  .budget-webview-wrapper {
-    transform: translateY(-30px);
-  }
-
-  .budget-webview-wrapper.animate-in {
-    transform: translateY(0);
-  }
-
-  .budget-webview-wrapper.animate-out {
-    transform: translateY(-30px);
-  }
-
-  .budget-webview {
-    max-width: 100%;
-    height: 250px;
-  }
-
-  .budget-webview:hover {
-    transform: scale(1.01);
   }
 
   .budget-content {
@@ -317,10 +203,6 @@ body.dark-theme .budget-section::before {
   .budget-description {
     font-size: 1rem;
   }
-
-  .budget-webview {
-    height: 200px;
-  }
 }
 
 /* Smooth scroll behavior */
@@ -328,16 +210,8 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Enhanced focus states for accessibility */
-.budget-webview:focus-within {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 4px;
-  border-radius: 16px;
-}
-
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .budget-webview-wrapper,
   .budget-content,
   .budget-title,
   .budget-description {
@@ -345,7 +219,6 @@ html {
     animation: none;
   }
 
-  .budget-webview-wrapper.animate-in,
   .budget-content.animate-in {
     opacity: 1;
     transform: none;
