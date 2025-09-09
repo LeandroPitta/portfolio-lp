@@ -1,41 +1,27 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
-import { LanguageService, Language } from '../../services/language.service';
-import { translations } from '../../i18n/translations';
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { LanguageService } from '../../services/language.service';
 import { ScrollAnimationService } from '../../services/scroll-animation.service';
-import { Subscription } from 'rxjs';
+import { BaseComponent } from '../../shared/components/base.component';
 
 @Component({
   selector: 'app-experience',
   templateUrl: './experience.component.html',
   styleUrls: ['./experience.component.css']
 })
-export class ExperienceComponent implements OnInit, OnDestroy {
+export class ExperienceComponent extends BaseComponent {
   @ViewChild('experienceSection', { static: true }) experienceSection!: ElementRef;
   @ViewChild('experienceImage', { static: true }) experienceImage!: ElementRef;
   @ViewChild('experienceText', { static: true }) experienceText!: ElementRef;
 
-  currentLang: Language = 'en';
-  translations = translations;
-  private langSubscription!: Subscription;
-
   constructor(
-    private languageService: LanguageService,
-    private scrollAnimationService: ScrollAnimationService
-  ) {}
-
-  ngOnInit(): void {
-    this.langSubscription = this.languageService.getLanguage().subscribe(lang => {
-      this.currentLang = lang;
-    });
-
-    this.setupScrollAnimation();
+    languageService: LanguageService,
+    scrollAnimationService: ScrollAnimationService
+  ) {
+    super(languageService, scrollAnimationService);
   }
 
-  ngOnDestroy(): void {
-    if (this.langSubscription) {
-      this.langSubscription.unsubscribe();
-    }
-    this.scrollAnimationService.unobserveAll();
+  protected getAnimationElements(): ElementRef[] {
+    return [this.experienceImage, this.experienceText];
   }
 
   getDescriptionWithLink(text: string): string {
@@ -43,15 +29,5 @@ export class ExperienceComponent implements OnInit, OnDestroy {
       /(Caixa Econômica Federal|CAIXA ECONÔMICA FEDERAL)/gi,
       '<a href="https://www.caixa.gov.br/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">$1</a>'
     );
-  }
-
-  private setupScrollAnimation(): void {
-    setTimeout(() => {
-      const elements = [this.experienceImage, this.experienceText].filter(el => el);
-      this.scrollAnimationService.setupStaggeredAnimation(elements, 200, {
-        threshold: 0.2,
-        rootMargin: '0px 0px -100px 0px'
-      });
-    }, 100);
   }
 }
