@@ -84,6 +84,7 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
 .description {
   font-size: 1.2rem;
   line-height: 1.6;
+  padding-top: 60px;
   margin-bottom: 40px;
   color: var(--secondary-color);
   letter-spacing: -0.01em;
@@ -137,6 +138,22 @@ body.dark-theme .social-links a[aria-label="GitHub"] {
 
   .profile-section {
     transform: translateY(-30px);
+  }
+
+  .name {
+    margin-top: 60px;
+    margin-bottom: 0;
+  }
+
+  .profession,
+  .social-links {
+    margin-top: 10px;
+    margin-bottom: 5px;
+  }
+
+  .description {
+    margin-top: 0;
+    padding-top: 0;
   }
 
   .content-section {
